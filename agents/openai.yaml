@@ -1,0 +1,4 @@
+interface:
+  display_name: "Image Prompt Iteration"
+  short_description: "Iterate image-to-image prompts with review gates."
+  default_prompt: "Use $image-prompt-iteration to iteratively regenerate an image with prompt review and output-image feedback."

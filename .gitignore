@@ -1,0 +1,8 @@
+# OS/editor noise
+Thumbs.db
+.DS_Store
+
+# Local scratch
+.tmp/
+*.log
+
