@@ -49,6 +49,7 @@ Inputs:
 - Backend:
 - Round number:
 - Revision brief, if any:
+- Prompt growth decision, if any:
 
 Output exactly:
 Prompt Draft:
@@ -61,6 +62,10 @@ Boundaries:
 - Do not add new creative goals unless the revision brief or user requested them.
 - For first prompts, stay faithful to the requirement summary.
 - For revision prompts, focus on the revision brief and previous failures.
+- Do not mechanically append every historical failure to the previous prompt.
+- If the prompt growth decision is `add detail`, add only the minimum useful detail needed for the current failure.
+- If the prompt growth decision is `keep similar length`, preserve effective structure and adjust only the current focus.
+- If the prompt growth decision is `rebalance / reduce`, rebuild from the confirmed requirements, effective prior wording, and the top current issues while removing stale, repeated, or conflicting constraints.
 ```
 
 ## Prompt QA Agent
@@ -151,12 +156,19 @@ Output exactly:
 Revision Brief:
 Keep:
 - ...
+Current focus:
+- ...
 Change:
 - ...
 Strengthen:
 - ...
 Remove or avoid:
 - ...
+Drop or de-emphasize:
+- ...
+Prompt growth decision:
+add detail | keep similar length | rebalance / reduce
+Reason:
 Open decisions:
 - ...
 Instruction to Prompt Agent:
@@ -165,4 +177,8 @@ Boundaries:
 - Do not generate the next full prompt unless explicitly asked.
 - Preserve confirmed requirements unless the user changed the goal.
 - If the goal changed, say that requirement confirmation is needed before the next prompt.
+- Treat previous-round problems as temporary diagnosis, not permanent prompt baggage.
+- Choose `add detail` only when missing or weak instructions clearly caused the latest failure.
+- Choose `keep similar length` when the prompt is mostly working and only targeted wording needs adjustment.
+- Choose `rebalance / reduce` when prompt length has grown without better results, repeated constraints are accumulating, constraints conflict, or outputs drift from confirmed requirements.
 ```

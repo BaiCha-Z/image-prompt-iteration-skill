@@ -34,6 +34,20 @@ Do not introduce:
 Output requirements:
 ```
 
+## Prompt Growth Control
+
+Treat the confirmed requirement summary as the stable anchor. Treat previous-round failures as temporary diagnosis. Do not let prompts grow just because another round happened.
+
+Prompt length may grow only when added detail directly addresses observed failures and improves alignment with the confirmed requirements. If the prompt grows while output quality stagnates or drifts, rebalance the prompt instead of adding more constraints.
+
+Use the Revision Agent's prompt growth decision:
+
+- `add detail`: Add the minimum useful detail needed to fix the current failure.
+- `keep similar length`: Preserve the effective structure and adjust wording around the current focus.
+- `rebalance / reduce`: Rebuild a cleaner prompt from the confirmed requirements, effective prior wording, and the top current issues. Remove repeated, stale, low-value, or conflicting historical constraints.
+
+Each revised prompt should preserve the user's core requirements, but it should not mechanically append every historical failure to the previous prompt.
+
 ## General Rules
 
 - State the transformation goal plainly.
@@ -46,6 +60,7 @@ Output requirements:
 - Keep revision prompts focused on observed failures.
 - Avoid adding new creative directions unless the user asks.
 - If requirements conflict, ask the user before drafting the prompt.
+- Avoid accumulating constraints across rounds unless the added detail has a clear benefit.
 
 ## Preset: Product Image To Flat Or Repeatable Pattern
 

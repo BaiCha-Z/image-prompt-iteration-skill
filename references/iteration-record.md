@@ -27,6 +27,7 @@ Generated image:
 Image review:
 User feedback:
 Revision brief:
+Prompt growth decision:
 Status:
 ```
 
@@ -42,6 +43,7 @@ Approved prompt:
 Main output issues:
 User feedback:
 Revision brief:
+Prompt growth decision:
 Next action:
 ```
 

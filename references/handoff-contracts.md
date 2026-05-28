@@ -54,6 +54,7 @@ Confirmed requirement summary:
 Backend:
 Round number:
 Revision brief:
+Prompt growth decision:
 ```
 
 Output:
@@ -132,9 +133,13 @@ Output:
 ```text
 Revision Brief:
 Keep:
+Current focus:
 Change:
 Strengthen:
 Remove or avoid:
+Drop or de-emphasize:
+Prompt growth decision:
+Reason:
 Open decisions:
 Instruction to Prompt Agent:
 ```
